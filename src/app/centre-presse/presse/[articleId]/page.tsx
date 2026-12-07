@@ -1,3 +1,4 @@
+import { libelleTag } from '@/lib/libelle-tag';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -106,7 +107,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-4 flex flex-wrap items-center justify-center gap-6 text-sm text-gray-500">
             <div className="flex items-center">
               <span className="px-3 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full inline-flex items-center">
-                <Tag className="h-3 w-3 mr-1" /> {article.category}
+                <Tag className="h-3 w-3 mr-1" /> {libelleTag(article.category)}
               </span>
             </div>
 

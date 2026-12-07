@@ -1,5 +1,6 @@
 "use client";
 
+import { libelleTag } from '@/lib/libelle-tag';
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -164,7 +165,7 @@ export default function NewsHighlights({
                   {/* Badge catégorie */}
                   <div className="absolute top-4 left-4 z-10">
                     <span className="px-4 py-2 bg-[var(--danger)] text-white text-sm font-semibold rounded-full shadow-lg backdrop-blur-sm">
-                      {article.category}
+                      {libelleTag(article.category)}
                     </span>
                   </div>
 

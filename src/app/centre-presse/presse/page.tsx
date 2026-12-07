@@ -1,3 +1,4 @@
+import { libelleTag } from '@/lib/libelle-tag';
 import MainLayout from "@/components/layout/MainLayout";
 import Link from "next/link";
 import { getArticles } from "@/lib/data/articles";
@@ -9,7 +10,7 @@ import { Calendar, ChevronRight, Search, FileText, Newspaper } from "lucide-reac
 export const revalidate = 600;
 
 export default async function Communiques() {
-  const articles = await getArticles(50, 'communique');
+  const articles = await getArticles(50, 'nouvelles');
 
   return (
     <MainLayout>
@@ -57,7 +58,7 @@ export default async function Communiques() {
                         </p>
                         <div className="flex items-center justify-between">
                           <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700">
-                            Communiqué
+                            {libelleTag(article.category)}
                           </span>
                           <Link href={`/actualites/${article.slug}`} className="inline-flex items-center text-[var(--primary)] font-bold hover:text-[var(--accent)] group">
                             Lire l'article <ChevronRight className="ml-1 w-4 h-4 transform group-hover:translate-x-1 transition-transform" />

@@ -25,7 +25,7 @@ export default async function Home() {
         }
 
         const [latestNews, upcomingEvents, albums, diapos] = await Promise.all([
-            getArticles(9, 'communique'),
+            getArticles(9, 'nouvelles'),
             getArticles(3, 'evenement'),
             getAlbums(),
             getDiapos()

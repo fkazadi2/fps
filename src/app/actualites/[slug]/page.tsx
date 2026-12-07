@@ -1,3 +1,4 @@
+import { libelleTag } from '@/lib/libelle-tag';
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -122,7 +123,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                                 ? 'bg-purple-100 text-purple-800'
                                 : 'bg-blue-100 text-blue-800'
                                 }`}>
-                                {(article.category || 'Article').toUpperCase()}
+                                {libelleTag(article.category || 'Article').toUpperCase()}
                             </span>
                         </div>
 

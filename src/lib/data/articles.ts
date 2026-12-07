@@ -62,9 +62,11 @@ function formatArticle(article: any) {
 }
 
 export const getArticles = cache(async (limit = 50, category?: string) => {
+    // « nouvelles » = actualités et communiqués (tout sauf les événements)
+    const retenu = (c: string) => category === "nouvelles" ? c !== "evenement" : c === category;
     const wp = await lireArticlesWordPress();
     if (wp) {
-        const selection = category && category !== "all" ? wp.filter(a => a.category === category) : wp;
+        const selection = category && category !== "all" ? wp.filter(a => retenu(a.category)) : wp;
         return selection.slice(0, limit).map(formatArticle);
     }
 
@@ -72,7 +74,7 @@ export const getArticles = cache(async (limit = 50, category?: string) => {
         await connectDB();
         const query: any = { published: true };
         if (category && category !== "all") {
-            query.category = category;
+            query.category = category === "nouvelles" ? { $ne: "evenement" } : category;
         }
 
         const articles = await Article.find(query)
@@ -87,7 +89,7 @@ export const getArticles = cache(async (limit = 50, category?: string) => {
         console.warn("⚠️ Mode Resilience : Utilisation des articles MOCKS suite à une erreur DB.");
         let filteredMocks = MOCK_ARTICLES;
         if (category && category !== "all") {
-            filteredMocks = MOCK_ARTICLES.filter(a => a.category === category);
+            filteredMocks = MOCK_ARTICLES.filter(a => retenu(a.category));
         }
         return filteredMocks.slice(0, limit).map(formatArticle);
     }
