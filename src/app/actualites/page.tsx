@@ -1,3 +1,4 @@
+import { libelleTag } from '@/lib/libelle-tag';
 import MainLayout from "@/components/layout/MainLayout";
 import Link from "next/link";
 import Image from "next/image";
@@ -14,7 +15,7 @@ export default async function Actualites() {
   // Récupération des données dynamiques
   const allArticles = await getArticles(20); // Les 20 derniers
 
-  const communiques = allArticles.filter(a => a.category === 'communique' || a.category === 'autre');
+  const communiques = allArticles.filter(a => a.category !== 'evenement');
   const evenements = allArticles.filter(a => a.category === 'evenement');
 
   return (
@@ -41,7 +42,7 @@ export default async function Actualites() {
         {/* Section: Communiqués de presse */}
         <section id="communiques" className="py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-[#005bb0] mb-8">Presse & Communiqués</h2>
+            <h2 className="text-3xl font-bold text-[#005bb0] mb-8">Actualités & Communiqués</h2>
 
             {communiques.length > 0 ? (
               <div className="space-y-12">
@@ -86,7 +87,7 @@ export default async function Actualites() {
                           <div className="flex items-center justify-center h-full p-8 text-center text-[#005bb0]">
                             <div>
                               <FileText className="mx-auto w-16 h-16 mb-4" />
-                              <span className="block font-medium">Communiqué officiel</span>
+                              <span className="block font-medium">{libelleTag(article.category)}</span>
                             </div>
                           </div>
                         )}

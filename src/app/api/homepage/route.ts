@@ -31,7 +31,7 @@ export async function GET() {
 
         // Récupérer les articles et événements en parallèle
         const [latestNews, upcomingEvents] = await Promise.all([
-            getArticles(9, 'communique'),
+            getArticles(9, 'nouvelles'),
             getArticles(3, 'evenement')
         ]);
 
