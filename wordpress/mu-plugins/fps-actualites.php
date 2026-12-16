@@ -30,6 +30,12 @@ add_action('init', function () {
     }
 });
 
+// « Voir l'article » doit mener à la page du site, pas à l'ancienne adresse WordPress
+add_filter('post_link', function ($url, $article, $gabarit) {
+    if ($article->post_type !== 'post' || (!$gabarit && $article->post_status !== 'publish')) { return $url; }
+    return home_url('/actualites/' . ($gabarit ? '%postname%' : $article->post_name));
+}, 10, 3);
+
 add_action('add_meta_boxes', function () {
     add_meta_box('fps_infos', 'Informations FPS', 'fps_boite_infos', 'post', 'normal', 'high');
 });

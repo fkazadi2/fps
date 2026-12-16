@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { FileText } from 'lucide-react';
 import MainLayout from '@/components/layout/MainLayout';
 import PageRenderer from '@/components/ui/PageRenderer';
@@ -8,6 +8,7 @@ import PageHeader from '@/components/layout/PageHeader';
 import FeaturedImageBox from '@/components/ui/FeaturedImageBox';
 import SubpageNavigation from '@/components/ui/SubpageNavigation';
 import { getPageBySlug } from '@/lib/data/pages';
+import { getArticleBySlug } from '@/lib/data/articles';
 
 interface DynamicPageProps {
   params: {
@@ -25,6 +26,11 @@ export default async function DynamicPage({ params }: DynamicPageProps) {
 
   // Si la page n'existe pas, afficher la page 404
   if (!pageData) {
+    // Ancien lien « Voir l'article » de WordPress (fps.cd/titre) : renvoyer vers l'article
+    const article = await getArticleBySlug(slug);
+    if (article) {
+      redirect(`/actualites/${article.slug.split('/').map(encodeURIComponent).join('/')}`);
+    }
     notFound();
   }
 

@@ -4,7 +4,7 @@ import { cache } from "react";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import { MOCK_ARTICLES } from "./mock-data";
-import { lireArticlesWordPress } from "./wordpress";
+import { lireArticlesWordPress, trouverArticleWordPress } from "./wordpress";
 
 const normalizeMatadiImagePath = (src: string) =>
     src.replace(/^\/images\/articles\/fps-matadi-csu\/(.+)\.jpeg$/, "/images/articles/fps-matadi-csu/$1.jpg");
@@ -96,10 +96,8 @@ export const getArticles = cache(async (limit = 50, category?: string) => {
 });
 
 export const getArticleBySlug = cache(async (slug: string) => {
-    const wp = await lireArticlesWordPress();
-    if (wp) {
-        const cherche = slug.replace("/actualites/", "").replace(/^\//, "");
-        const trouve = wp.find(a => a.slug === cherche);
+    const trouve = await trouverArticleWordPress(slug.replace("/actualites/", "").replace(/^\//, ""));
+    if (trouve !== undefined) {
         return trouve ? formatArticle(trouve) : null;
     }
 

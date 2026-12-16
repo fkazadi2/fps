@@ -88,5 +88,20 @@ css=$(curl -s -m 15 "$BASE_URL/" | grep -oE '/_next/static/[^"]+\.css' | head -1
 [ "$(http -X PUT -H 'Content-Type: application/json' -d '{}' "$BASE_URL/api/navigation")" = 401 ] \
   || restore "API d'écriture non protégée"
 
+# Chaque article publié doit avoir sa page. Simple alerte : la cause peut venir du contenu, pas du code.
+BASE_URL="$BASE_URL" node -e '
+  const base = process.env.BASE_URL;
+  (async () => {
+    const d = await (await fetch(base + "/api/articles")).json();
+    const liste = Array.isArray(d) ? d : d.articles || d.data || [];
+    const ko = [];
+    for (const a of liste) {
+      const r = await fetch(base + "/actualites/" + encodeURIComponent(a.slug), { signal: AbortSignal.timeout(15000) });
+      if (r.status !== 200) ko.push(r.status + " " + a.slug);
+    }
+    console.log(ko.length ? "!!! ARTICLES INACCESSIBLES :\n" + ko.join("\n") : "Articles vérifiés : " + liste.length);
+  })().catch(e => console.log("!!! Vérification des articles impossible : " + e.message));
+'
+
 rm -rf "$NM_BACKUP"
 echo "=== DÉPLOYÉ ET VÉRIFIÉ (build $(cat .next/BUILD_ID), Next $(node -p "require('./node_modules/next/package.json').version"))"
